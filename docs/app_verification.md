@@ -62,5 +62,10 @@ update public.recipes set name = name where false;
 ```
 
 The deployed app returned catalog results through code that checks for
-`app_reader`. The separate write-permission probe using the deployed
-connection string still needs to be recorded.
+`app_reader`. 
+
+Using the credential configured in Render’s `APP_DATABASE_URL`, I connected
+to Supabase and confirmed that `current_user` was `app_reader` and that
+`transaction_read_only` was `off`. The zero-row `UPDATE` above failed
+with SQLSTATE `42501` (`permission denied for table recipes`). I rolled
+back the transaction and closed the connection.

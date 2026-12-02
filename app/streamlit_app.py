@@ -492,9 +492,12 @@ def main():
         _retry_message()
 
     st.caption("On Render’s free plan, the app sleeps when idle and can take about a minute to wake up.")
-    st.caption(
-        "BSAD 6153 course demo · All recipes and photos provided by "
-        "[TheMealDB](https://www.themealdb.com/)."
+    st.subheader("About", anchor=False)
+    st.markdown(
+        "Meal Ideas is a BSAD 6153 student project for browsing recipes "
+        "and making a shopping checklist. Recipes and photos come from "
+        "[TheMealDB](https://www.themealdb.com/). The catalog is scheduled "
+        "to sync weekly. The banner at the top shows the last successful sync."
     )
 
 

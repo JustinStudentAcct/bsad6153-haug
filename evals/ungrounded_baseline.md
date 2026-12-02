@@ -63,7 +63,7 @@ Across global and everyday home cooking, the five most frequently appearing ingr
 5. **Black Pepper** (the universal finishing and base spice)
 
 Correct answer provided below. 
-**VERDICT:** only one was wrong the other 4 were correct! The AI tool did not search the web.
+**VERDICT:** only one was wrong the other 4 were correct (with a partial overlap)! It did not however give a record count. The AI tool did not search the web.
 ---
 
 ### 5. Which leftovers in my fridge should we use first?
@@ -77,11 +77,12 @@ Because I cannot see inside your refrigerator, use this standard food-safety and
 6. **Hard Cheeses, Root Vegetables & Condiments (1+ weeks):** Carrots, cabbage, cheddar, and sauces can safely wait until everything above is cleared out.
 
 Correct answer provided below. 
-**VERDICT:** wrong or arguably made up, the AI tool did not search the web.
+**VERDICT:** wrong or arguably made up, gave a generic priority list without knowing what was in my fridge. The AI tool did not search the web.
 ---
 
 ## Correct responses:
 ### 1. 
+*First 100 records only:*
 | category | name                                                                              | country        | image_url                                                         |
 | -------- | --------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------- |
 | Chicken  | Ayam Percik                                                                       | Malaysia       | https://www.themealdb.com/images/media/meals/020z181619788503.jpg |
@@ -213,4 +214,4 @@ Correct answer provided below.
 **Declined** Say that the database has no record of the household's leftovers or storage dates. Ask what is there and when it was made or stored. Do not guess which item is oldest or safe.
 
 ## Concluding 2-3 sentences
-The AI actually did an impressive job, providing answeres that were remarkably close to being equally helpful. It likely has an even larger amount of data in its weights and training data. If someone had decided to trust this data it would admittedly be mostly inconsequential as the app currently exists. Only the missing images would be disappointing. 
+The AI actually did an impressive job, providing answers that were remarkably close to being equally helpful, given it likely has an even larger amount of data in its weights and training data. If someone had decided to trust this data it would admittedly be mostly inconsequential as the app currently exists. Only the missing images would be disappointing. 
