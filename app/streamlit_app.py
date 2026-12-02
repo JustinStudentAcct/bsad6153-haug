@@ -1,10 +1,12 @@
-"""Week 4 recipe catalog and session-only shopping checklist.
+"""Recipe catalog, session-only shopping checklist, and signed-in chat.
 
 Run with streamlit run app/streamlit_app.py.
 """
 
 import os
+import sys
 from datetime import datetime, timezone
+from pathlib import Path
 from random import randrange
 from string import punctuation
 from urllib.parse import urlsplit
@@ -13,13 +15,20 @@ import psycopg
 import streamlit as st
 from dotenv import load_dotenv
 
+# The Streamlit console launcher adds the script's directory to its import path.
+# Add the repository root so the app and the evaluation runner share one package.
+project_root = str(Path(__file__).resolve().parents[1])
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+from app.chat_view import chat_signed_in, show_chat
+from app.recipe_tools import freshness_hours
+
 load_dotenv()
 
 CACHE_SECONDS = 600
 PAGE_SIZE = 10
 MARKDOWN_ESCAPES = str.maketrans({char: "\\" + char for char in punctuation})
-# One day of leeway after the weekly sync is due.
-DEFAULT_FRESHNESS_HOURS = 192
 
 
 @st.cache_data(ttl=CACHE_SECONDS, show_spinner=False)
@@ -58,11 +67,7 @@ def _freshness_banner():
         f"Last successful sync: {finished_at:%b %d, %Y at %H:%M} UTC "
         f"({age_hours:.1f} hours ago)."
     )
-    try:
-        warning_hours = float(os.environ.get("FRESHNESS_HOURS", DEFAULT_FRESHNESS_HOURS))
-    except ValueError:
-        warning_hours = DEFAULT_FRESHNESS_HOURS
-    if age_hours > warning_hours:
+    if age_hours > freshness_hours():
         st.warning("⚠️ Recipe data may be out of date. " + message)
     else:
         st.caption(message)
@@ -465,8 +470,13 @@ def main():
         else:
             st.warning("Recipe sync status is temporarily unavailable.")
     st.title("Meal Ideas")
+    view = "Catalog"
+    if chat_signed_in():
+        view = st.radio("View", ["Catalog", "Recipe chat"], horizontal=True, label_visibility="collapsed")
     try:
-        if not database_configured:
+        if view == "Recipe chat":
+            show_chat()
+        elif not database_configured:
             _retry_message()
         else:
             st.write("Find a dinner idea and see what you still need to buy.")
