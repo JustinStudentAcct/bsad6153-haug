@@ -66,6 +66,31 @@ of the three-dot menu. The footer credits TheMealDB for recipes and photos. See 
 [Week 4 verification notes](docs/app_verification.md) for the checks against
 Supabase.
 
+### Set up and use recipe chat
+
+1. In GroqCloud, create a dedicated project API key. Stay on the **Free** plan
+   without adding a payment method. The app uses `openai/gpt-oss-120b` for
+   local function calling. Groq lists 30 requests and 8,000 tokens per minute,
+   plus daily limits. Check your project's actual limits in Settings.
+   [API keys](https://console.groq.com/keys) ·
+   [Billing FAQ](https://console.groq.com/docs/billing-faqs) ·
+   [Rate limits](https://console.groq.com/docs/rate-limits)
+2. Set `GROQ_API_KEY` and a strong `APP_PASSWORD` in your local `.env` and in
+   the Render service's Environment settings. Restart the local app after
+   changes. Share the password with instructors privately.
+3. Sign in from the sidebar and select **Recipe chat**. Use **Answer trace**
+   below each answer to see the queries and their results. Each session allows
+   20 messages (10 question/answer pairs), each question can be up to 1,000
+   characters, and each provider response is capped at 1,600 output tokens.
+
+Groq normally retains usage metadata and may temporarily retain prompts and
+responses for reliability or abuse investigations. Keep questions suitable
+for public disclosure and use only public catalog data.
+[Groq data controls](https://console.groq.com/docs/your-data)
+
+See the [chatbot rules](docs/chatbot_rules.md) for the manual break-it inputs
+and the [evaluation notes](docs/eval_m5.md) for the grading workflow.
+
 ### Working with your AI agent
 
 - **You approve every command.** Read it first, and if you don't understand it, ask the agent what it does.
@@ -96,7 +121,7 @@ Supabase.
 | `DATABASE_URL` (owner) | `.env` | **never** | Actions secret |
 | `APP_DATABASE_URL` (read-only) | `.env` | environment setting | if your checks need it |
 | `AGENT_DATABASE_URL` | `.env` | environment setting | no |
-| LLM key, `APP_PASSWORD` | `.env` | environment setting | no |
+| `GROQ_API_KEY`, `APP_PASSWORD` | `.env` | environment setting | no |
 | Data API key | `.env` | no | Actions secret |
 
 `.env.example` lists the names only. If a secret ever leaks, revoke or rotate it first, then tell the instructor.
@@ -113,7 +138,7 @@ Deploy from the repository’s `main` branch as a **Web Service** on Render’s
    (`render.yaml` describes the service.) Or create a **Web Service** by hand with:
    - Build command: `pip install -r requirements.txt`
    - Start command: `streamlit run app/streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
-   - Environment variables: `PYTHON_VERSION=3.12.4`, `APP_DATABASE_URL`, and later your LLM key and `APP_PASSWORD`
+   - Environment variables: `PYTHON_VERSION=3.12.4`, `APP_DATABASE_URL`, `GROQ_API_KEY`, and `APP_PASSWORD`
 3. Under **Settings &gt; Custom Domains**, add your domain, then add the DNS records Render shows you at your
    registrar. Ask your agent to explain each record before you add it. HTTPS turns on automatically.
 
