@@ -33,7 +33,9 @@ def freshness_hours():
     return hours if math.isfinite(hours) and hours > 0 else DEFAULT_FRESHNESS_HOURS
 
 
-def _rows(query, params):
+def _rows(query, params, connection=None):
+    if connection is not None:
+        return connection.execute(query, params).fetchall()
     with reader_connection() as connection:
         return connection.execute(query, params).fetchall()
 
@@ -100,7 +102,7 @@ def search_recipes(
     )
 
 
-def match_pantry(ingredients, category=None, order_by="fewest_other_ingredients", limit=8):
+def match_pantry(ingredients, category=None, order_by="fewest_other_ingredients", limit=8, *, connection=None):
     keys = _labels(ingredients, 12, normalize=True)
     if not keys:
         raise ValueError("Give at least one ingredient.")
@@ -127,11 +129,15 @@ def match_pantry(ingredients, category=None, order_by="fewest_other_ingredients"
         limit %s
         """,
         (keys, category, category, keys, len(keys), order_by == "fewest_other_ingredients", _limit(limit)),
+        connection,
     )
 
 
-def get_recipe_ingredients(name, exclude=None):
-    name = _text(name)
+def get_recipe_ingredients(name=None, exclude=None, *, meal_id=None, connection=None):
+    if (name is None) == (meal_id is None):
+        raise ValueError("Give exactly one recipe name or meal ID.")
+    name = _text(name) if name is not None else None
+    meal_id = _text(meal_id) if meal_id is not None else None
     excluded = _labels([] if exclude is None else exclude, 20, normalize=True)
     # A recipe has at most 20 ingredient slots. Bound ambiguous title matches too.
     return _rows(
@@ -139,7 +145,8 @@ def get_recipe_ingredients(name, exclude=None):
         with matches as (
             select recipe_id, meal_id, name, count(*) over () as matching_recipes
             from public.recipes
-            where strpos(lower(name), lower(%s)) > 0
+            where case when %s::text is not null then meal_id = %s
+                       else strpos(lower(name), lower(%s)) > 0 end
             order by (lower(name) = lower(%s)) desc, name, meal_id
             limit %s
         )
@@ -151,7 +158,8 @@ def get_recipe_ingredients(name, exclude=None):
         left join public.ingredients as i on i.ingredient_key = ri.ingredient_key
         order by r.name, r.meal_id, ri.slot_number
         """,
-        (name, name, 2, excluded),
+        (meal_id, meal_id, name, name, 2, excluded),
+        connection,
     )
 
 

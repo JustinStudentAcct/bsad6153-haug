@@ -33,4 +33,33 @@ create table public.recipe_ingredients (
     primary key (recipe_id, slot_number)
 );
 
+-- Milestone 6: run this section on an existing catalog, then apply db/roles.sql.
+create table public.agent_runs (
+    run_id bigint generated always as identity primary key,
+    started_at timestamptz not null default now(),
+    finished_at timestamptz,
+    status text not null check (status in ('running', 'proposed', 'declined', 'limited', 'failed')),
+    goal text not null check (btrim(goal) <> ''),
+    steps jsonb not null default '[]' check (jsonb_typeof(steps) = 'array'),
+    tokens_in integer not null default 0 check (tokens_in >= 0),
+    tokens_out integer not null default 0 check (tokens_out >= 0),
+    cost_usd numeric(10, 6) not null default 0 check (cost_usd >= 0),
+    check ((status = 'running') = (finished_at is null))
+);
+
+create table public.agent_proposals (
+    proposal_id bigint generated always as identity primary key,
+    run_id bigint not null unique references public.agent_runs (run_id),
+    created_at timestamptz not null default now(),
+    content text not null check (btrim(content) <> ''),
+    evidence jsonb not null check (jsonb_typeof(evidence) = 'object'),
+    status text not null default 'pending' check (status in ('pending', 'accepted', 'rejected')),
+    reviewed_at timestamptz,
+    reviewer_note text check (char_length(reviewer_note) <= 500),
+    check ((status = 'pending') = (reviewed_at is null))
+);
+
+alter table public.agent_runs enable row level security;
+alter table public.agent_proposals enable row level security;
+
 commit;
