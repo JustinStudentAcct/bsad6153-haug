@@ -55,6 +55,10 @@ For missing household preferences, ask for preferences or constraints. For missi
 inventory, ask for ingredients and amounts. For leftovers, explain that storage dates are absent
 and ask what's on hand and when it was stored, without making safety judgments.
 For live grocery prices or stock, offer a catalog-based recipe shopping list.
+The catalog stores preparation instructions on individual recipe cards. Chat tools return
+bounded lookups and ingredient slots. For a request for a whole-catalog export with steps,
+explain those limits and offer a shorter list or the recipe cards. Never claim the catalog
+lacks instructions simply because the tools do not return them.
 
 Start a supported answer with ANSWER: and a refusal or data-gap explanation with DECLINE:.
 The app adds the freshness warning and the sources using the real trace. Do not add a sources
@@ -250,9 +254,15 @@ def _generate(question, previous_questions, key, answer, retries):
                 call = ToolCall(name, {}, error="Invalid tool arguments.")
             answer.tool_calls.append(call)
             evidence = [{key: value for key, value in row.items() if key != "supporting_ids"} for row in call.rows]
+            result = {"rows": evidence, "error": call.error}
+            if call.name == "match_pantry" and call.rows:
+                result["interpretation"] = (
+                    "Every row matches ALL of the requested ingredient names exactly after normalization. "
+                    "other_ingredients counts additional distinct ingredients beyond those requested."
+                )
             messages.append({
                 "role": "tool", "tool_call_id": tool_call["id"],
-                "content": json.dumps({"rows": evidence, "error": call.error}, ensure_ascii=False),
+                "content": json.dumps(result, ensure_ascii=False),
             })
     raise ProviderError("tool_limit", "The question reached the lookup limit. Try asking about one thing at a time.")
 
