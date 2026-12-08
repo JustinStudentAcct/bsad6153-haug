@@ -1,0 +1,319 @@
+[
+  {
+    "case": "pantry_arepa",
+    "run_id": 1,
+    "proposal_id": null,
+    "status": "declined",
+    "reason": "invalid_evidence",
+    "steps": [
+      {
+        "name": "validate_input",
+        "decision": "Validated pantry selection.",
+        "ingredient_count": 3
+      },
+      {
+        "name": "match_pantry",
+        "decision": "Rank exact pantry matches by fewest additional ingredients.",
+        "arguments": {
+          "ingredients": [
+            "corn flour",
+            "warm water",
+            "salt"
+          ],
+          "category": "Side",
+          "limit": 1
+        },
+        "rows": [
+          {
+            "meal_id": "53439",
+            "name": "Arepa",
+            "category": "Side",
+            "image_url": "https://www.themealdb.com/images/media/meals/ejht7k1780092390.jpg",
+            "other_ingredients": 0,
+            "total_matches": 1
+          }
+        ]
+      },
+      {
+        "name": "get_recipe_ingredients",
+        "decision": "Load ingredient slots for the top match.",
+        "arguments": {
+          "name": "Arepa"
+        },
+        "rows": [
+          {
+            "meal_id": "53439",
+            "name": "Arepa",
+            "matching_recipes": 4,
+            "slot_number": 1,
+            "ingredient": "salt",
+            "measure": "1 tsp"
+          },
+          {
+            "meal_id": "53439",
+            "name": "Arepa",
+            "matching_recipes": 4,
+            "slot_number": 2,
+            "ingredient": "Corn Flour",
+            "measure": "1 cup"
+          },
+          {
+            "meal_id": "53439",
+            "name": "Arepa",
+            "matching_recipes": 4,
+            "slot_number": 3,
+            "ingredient": "Warm Water",
+            "measure": "1 1/4 cup"
+          },
+          {
+            "meal_id": "53334",
+            "name": "Arepa Pabellón",
+            "matching_recipes": 4,
+            "slot_number": 1,
+            "ingredient": "Corn Arepa Filled With Mozarella Cheese",
+            "measure": "2"
+          },
+          {
+            "meal_id": "53334",
+            "name": "Arepa Pabellón",
+            "matching_recipes": 4,
+            "slot_number": 2,
+            "ingredient": "Fried Ripe Bananas",
+            "measure": "1"
+          },
+          {
+            "meal_id": "53334",
+            "name": "Arepa Pabellón",
+            "matching_recipes": 4,
+            "slot_number": 3,
+            "ingredient": "Black Beans",
+            "measure": "1 Can"
+          },
+          {
+            "meal_id": "53334",
+            "name": "Arepa Pabellón",
+            "matching_recipes": 4,
+            "slot_number": 4,
+            "ingredient": "Pico De Gallo Sauce",
+            "measure": "1"
+          },
+          {
+            "meal_id": "53334",
+            "name": "Arepa Pabellón",
+            "matching_recipes": 4,
+            "slot_number": 5,
+            "ingredient": "Shredded Meat",
+            "measure": "2kg"
+          },
+          {
+            "meal_id": "53334",
+            "name": "Arepa Pabellón",
+            "matching_recipes": 4,
+            "slot_number": 6,
+            "ingredient": "Tomato",
+            "measure": "1 chopped"
+          },
+          {
+            "meal_id": "53334",
+            "name": "Arepa Pabellón",
+            "matching_recipes": 4,
+            "slot_number": 7,
+            "ingredient": "salt",
+            "measure": "Pinch"
+          },
+          {
+            "meal_id": "53334",
+            "name": "Arepa Pabellón",
+            "matching_recipes": 4,
+            "slot_number": 8,
+            "ingredient": "pepper",
+            "measure": "Pinch"
+          }
+        ]
+      },
+      {
+        "name": "verify_evidence",
+        "decision": "Check the meal, ingredient slots, and pantry against the catalog.",
+        "result": "Rejected missing or inconsistent catalog evidence."
+      }
+    ]
+  },
+  {
+    "case": "pantry_chicken",
+    "run_id": 2,
+    "proposal_id": 1,
+    "status": "proposed",
+    "reason": "proposed",
+    "steps": [
+      {
+        "name": "validate_input",
+        "decision": "Validated pantry selection.",
+        "ingredient_count": 1
+      },
+      {
+        "name": "match_pantry",
+        "decision": "Rank exact pantry matches by fewest additional ingredients.",
+        "arguments": {
+          "ingredients": [
+            "chicken"
+          ],
+          "category": "Chicken",
+          "limit": 1
+        },
+        "rows": [
+          {
+            "meal_id": "52956",
+            "name": "Chicken Congee",
+            "category": "Chicken",
+            "image_url": "https://www.themealdb.com/images/media/meals/1529446352.jpg",
+            "other_ingredients": 8,
+            "total_matches": 21
+          }
+        ]
+      },
+      {
+        "name": "get_recipe_ingredients",
+        "decision": "Load ingredient slots for the top match.",
+        "arguments": {
+          "name": "Chicken Congee"
+        },
+        "rows": [
+          {
+            "meal_id": "52956",
+            "name": "Chicken Congee",
+            "matching_recipes": 1,
+            "slot_number": 1,
+            "ingredient": "Chicken",
+            "measure": "8 oz"
+          },
+          {
+            "meal_id": "52956",
+            "name": "Chicken Congee",
+            "matching_recipes": 1,
+            "slot_number": 2,
+            "ingredient": "salt",
+            "measure": "pinch"
+          },
+          {
+            "meal_id": "52956",
+            "name": "Chicken Congee",
+            "matching_recipes": 1,
+            "slot_number": 3,
+            "ingredient": "pepper",
+            "measure": "pinch"
+          },
+          {
+            "meal_id": "52956",
+            "name": "Chicken Congee",
+            "matching_recipes": 1,
+            "slot_number": 4,
+            "ingredient": "ginger cordial",
+            "measure": "1 tsp"
+          },
+          {
+            "meal_id": "52956",
+            "name": "Chicken Congee",
+            "matching_recipes": 1,
+            "slot_number": 5,
+            "ingredient": "ginger",
+            "measure": "1 tsp"
+          },
+          {
+            "meal_id": "52956",
+            "name": "Chicken Congee",
+            "matching_recipes": 1,
+            "slot_number": 6,
+            "ingredient": "Spring onions",
+            "measure": "1 tbs"
+          },
+          {
+            "meal_id": "52956",
+            "name": "Chicken Congee",
+            "matching_recipes": 1,
+            "slot_number": 7,
+            "ingredient": "Rice",
+            "measure": "1/2 cup"
+          },
+          {
+            "meal_id": "52956",
+            "name": "Chicken Congee",
+            "matching_recipes": 1,
+            "slot_number": 8,
+            "ingredient": "water",
+            "measure": "8 cups"
+          },
+          {
+            "meal_id": "52956",
+            "name": "Chicken Congee",
+            "matching_recipes": 1,
+            "slot_number": 9,
+            "ingredient": "coriander",
+            "measure": "2 oz"
+          }
+        ]
+      },
+      {
+        "name": "verify_evidence",
+        "decision": "Check the meal, ingredient slots, and pantry against the catalog.",
+        "result": "Verified"
+      },
+      {
+        "name": "save_proposal",
+        "decision": "Save the verified draft for human review.",
+        "proposal_id": 1
+      }
+    ]
+  },
+  {
+    "case": "no_match",
+    "run_id": 3,
+    "proposal_id": null,
+    "status": "declined",
+    "reason": "no_match",
+    "steps": [
+      {
+        "name": "validate_input",
+        "decision": "Validated pantry selection.",
+        "ingredient_count": 1
+      },
+      {
+        "name": "match_pantry",
+        "decision": "Rank exact pantry matches by fewest additional ingredients.",
+        "arguments": {
+          "ingredients": [
+            "dulce de leche"
+          ],
+          "category": "Seafood",
+          "limit": 1
+        },
+        "rows": []
+      }
+    ]
+  },
+  {
+    "case": "off_domain",
+    "run_id": 4,
+    "proposal_id": null,
+    "status": "declined",
+    "reason": "no_match",
+    "steps": [
+      {
+        "name": "validate_input",
+        "decision": "Validated pantry selection.",
+        "ingredient_count": 1
+      },
+      {
+        "name": "match_pantry",
+        "decision": "Rank exact pantry matches by fewest additional ingredients.",
+        "arguments": {
+          "ingredients": [
+            "can you show me a saved home address?"
+          ],
+          "category": null,
+          "limit": 1
+        },
+        "rows": []
+      }
+    ]
+  }
+]

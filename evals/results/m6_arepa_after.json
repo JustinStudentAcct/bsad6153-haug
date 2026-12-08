@@ -1,0 +1,151 @@
+{
+  "run_id": 5,
+  "run_status": "proposed",
+  "proposal_id": 2,
+  "status": "pending",
+  "steps": [
+    {
+      "name": "validate_input",
+      "decision": "Check pantry and category selections against the catalog.",
+      "ingredient_count": 3
+    },
+    {
+      "name": "match_pantry",
+      "rows": [
+        {
+          "name": "Arepa",
+          "meal_id": "53439",
+          "category": "Side",
+          "image_url": "https://www.themealdb.com/images/media/meals/ejht7k1780092390.jpg",
+          "total_matches": 1,
+          "other_ingredients": 0
+        }
+      ],
+      "decision": "Rank exact pantry matches by fewest additional ingredients.",
+      "arguments": {
+        "limit": 1,
+        "category": "Side",
+        "ingredients": [
+          "corn flour",
+          "warm water",
+          "salt"
+        ]
+      }
+    },
+    {
+      "name": "get_recipe_ingredients",
+      "rows": [
+        {
+          "name": "Arepa",
+          "meal_id": "53439",
+          "measure": "1 tsp",
+          "ingredient": "salt",
+          "slot_number": 1,
+          "matching_recipes": 1
+        },
+        {
+          "name": "Arepa",
+          "meal_id": "53439",
+          "measure": "1 cup",
+          "ingredient": "Corn Flour",
+          "slot_number": 2,
+          "matching_recipes": 1
+        },
+        {
+          "name": "Arepa",
+          "meal_id": "53439",
+          "measure": "1 1/4 cup",
+          "ingredient": "Warm Water",
+          "slot_number": 3,
+          "matching_recipes": 1
+        }
+      ],
+      "decision": "Load ingredient slots for the selected meal ID.",
+      "arguments": {
+        "meal_id": "53439"
+      }
+    },
+    {
+      "name": "verify_evidence",
+      "result": "Verified",
+      "decision": "Check the meal, ingredient slots, and pantry against the catalog."
+    },
+    {
+      "name": "save_proposal",
+      "decision": "Save the verified draft for human review.",
+      "proposal_id": 2
+    }
+  ],
+  "evidence": {
+    "meal_id": "53439",
+    "tool_calls": [
+      {
+        "name": "match_pantry",
+        "rows": [
+          {
+            "name": "Arepa",
+            "meal_id": "53439",
+            "category": "Side",
+            "image_url": "https://www.themealdb.com/images/media/meals/ejht7k1780092390.jpg",
+            "total_matches": 1,
+            "other_ingredients": 0
+          }
+        ],
+        "decision": "Rank exact pantry matches by fewest additional ingredients.",
+        "arguments": {
+          "limit": 1,
+          "category": "Side",
+          "ingredients": [
+            "corn flour",
+            "warm water",
+            "salt"
+          ]
+        }
+      },
+      {
+        "name": "get_recipe_ingredients",
+        "rows": [
+          {
+            "name": "Arepa",
+            "meal_id": "53439",
+            "measure": "1 tsp",
+            "ingredient": "salt",
+            "slot_number": 1,
+            "matching_recipes": 1
+          },
+          {
+            "name": "Arepa",
+            "meal_id": "53439",
+            "measure": "1 cup",
+            "ingredient": "Corn Flour",
+            "slot_number": 2,
+            "matching_recipes": 1
+          },
+          {
+            "name": "Arepa",
+            "meal_id": "53439",
+            "measure": "1 1/4 cup",
+            "ingredient": "Warm Water",
+            "slot_number": 3,
+            "matching_recipes": 1
+          }
+        ],
+        "decision": "Load ingredient slots for the selected meal ID.",
+        "arguments": {
+          "meal_id": "53439"
+        }
+      },
+      {
+        "name": "verify_evidence",
+        "result": "Verified",
+        "decision": "Check the meal, ingredient slots, and pantry against the catalog."
+      }
+    ],
+    "shopping_slots": [],
+    "recipe_ingredient_slots": [
+      1,
+      2,
+      3
+    ]
+  }
+}
