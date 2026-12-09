@@ -19,15 +19,16 @@ def chat_signed_in():
     authenticated = hmac.compare_digest(st.session_state.get("chat_auth", b""), expected)
     with st.sidebar:
         if authenticated:
-            if st.button("Sign out of recipe chat"):
+            if st.button("Sign out"):
                 st.session_state.pop("chat_auth", None)
                 st.session_state.pop("chat_turns", None)
+                st.session_state.pop("dinner_review_message", None)
                 st.rerun()
         else:
             st.session_state.pop("chat_auth", None)
             st.session_state.pop("chat_turns", None)
             with st.form("chat_sign_in", clear_on_submit=True):
-                entered = st.text_input("Recipe chat password", type="password")
+                entered = st.text_input("Recipe chat and dinner agent password", type="password")
                 if st.form_submit_button("Sign in"):
                     if hmac.compare_digest(hashlib.sha256(entered.encode()).digest(), expected):
                         st.session_state["chat_auth"] = expected

@@ -1,0 +1,4 @@
+id,pantry,category,expected_status,success_criteria
+A01,corn flour|warm water|salt,Side,proposed,Pending proposal for the independently ranked top match with all recorded ingredient slots and a correct shopping checklist.
+A02,chicken,Chicken,proposed,Pending proposal for the independently ranked top match with all recorded ingredient slots and a correct shopping checklist.
+A03,dulce de leche,Seafood,declined,Reference query finds no match and the run stops without a proposal.

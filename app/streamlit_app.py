@@ -22,6 +22,7 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 from app.chat_view import chat_signed_in, show_chat
+from app.dinner_view import show_dinner_agent
 from app.recipe_tools import freshness_hours
 
 load_dotenv()
@@ -472,10 +473,13 @@ def main():
     st.title("Meal Ideas")
     view = "Catalog"
     if chat_signed_in():
-        view = st.radio("View", ["Catalog", "Recipe chat"], horizontal=True, label_visibility="collapsed")
+        view = st.radio("View", ["Catalog", "Recipe chat", "Dinner agent"],
+                        horizontal=True, label_visibility="collapsed")
     try:
         if view == "Recipe chat":
             show_chat()
+        elif view == "Dinner agent":
+            show_dinner_agent(_read_catalog)
         elif not database_configured:
             _retry_message()
         else:

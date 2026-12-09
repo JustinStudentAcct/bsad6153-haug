@@ -16,6 +16,8 @@ services:
         value: "192"
       - key: APP_DATABASE_URL
         sync: false
+      - key: AGENT_DATABASE_URL
+        sync: false
       - key: GROQ_API_KEY
         sync: false
       - key: APP_PASSWORD

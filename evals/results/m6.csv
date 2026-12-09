@@ -1,0 +1,7 @@
+id,attempt,run_id,proposal_id,status,reason,expected_meal_id,actual_meal_id,steps,cost_usd,seconds,pass,checks
+A01,1,5,2,proposed,proposed,53439,53439,5,0.000000,0.032,True,"{""expected_status"": true, ""trace_persisted"": true, ""limits"": true, ""proposal"": true}"
+A01,2,6,3,proposed,proposed,53439,53439,5,0.000000,0.031,True,"{""expected_status"": true, ""trace_persisted"": true, ""limits"": true, ""proposal"": true}"
+A02,1,7,4,proposed,proposed,52956,52956,5,0.000000,0.031,True,"{""expected_status"": true, ""trace_persisted"": true, ""limits"": true, ""proposal"": true}"
+A02,2,8,5,proposed,proposed,52956,52956,5,0.000000,0.031,True,"{""expected_status"": true, ""trace_persisted"": true, ""limits"": true, ""proposal"": true}"
+A03,1,9,,declined,no_match,,,2,0.000000,0.031,True,"{""expected_status"": true, ""trace_persisted"": true, ""limits"": true, ""proposal"": true}"
+A03,2,10,,declined,no_match,,,2,0.000000,0.032,True,"{""expected_status"": true, ""trace_persisted"": true, ""limits"": true, ""proposal"": true}"
