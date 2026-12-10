@@ -1,18 +1,20 @@
 # 7.3 C. Meal Ideas first-time user test
 
-**Status.** Session pending. The prompts below are prepared, and the observation fields are for the actual session.
+**Status.** Peer test pending. The professor approved testing without a live Zoom session. The plan is an asynchronous swap. I will use the tester's written notes and identify anything I verify separately.
 
 - **Partner who tested Meal Ideas:** Pending.
 - **Date and site or build tested:** Pending.
 - **Reciprocal test:** Pending. In a group of three, the person assigned to review my Milestone 4 pull request tests Meal Ideas, and I test the project whose pull request I reviewed.
 
-## Session setup
+## Test setup
 
-Use the [hosted Meal Ideas app](https://bsad6153-haug.onrender.com/) if its signed-in features are working. Before the session, set a temporary `APP_PASSWORD` in Render, wait for the service to restart, and check access to Recipe chat and Dinner agent. Share the password privately and change it again after the session. Keep it out of these notes. Check whether the service is awake before the scheduled start and record any load or sign-in issues the tester actually encounters. Use 15 minutes on Meal Ideas and 15 minutes on the other project.
+Use the [hosted Meal Ideas app](https://bsad6153-haug.onrender.com/). Before sharing the tasks, set a temporary `APP_PASSWORD` in Render, wait for the service to restart, and verify access to Recipe chat and Dinner agent. Share the password privately and change it after the tester finishes. Keep it out of these notes. Send the app link, tester instructions, three tasks, and closing questions. Allow about 15 minutes per project and record any load or sign-in issues the tester encounters.
 
-Suggested opening. “I’m testing the app. Please think aloud as you work, including what you’re trying, what you expect, and what you trust. I’ll watch while you work.” Read one task at a time. Start timing when the task is presented and stop when the tester finishes or gives up. Give help only once they have been stuck for more than two minutes. Record what you said and when. An assisted completion still belongs in the notes.
+## Instructions to share with the tester
 
-## Tasks to read to the tester
+Please spend about 15 minutes trying the tasks below. Read one at a time and start a timer when you begin each task. Stop when you finish or decide to move on. Jot down what you tried, anything confusing or wrong, and what made you trust or question the result. If you're stuck for more than two minutes, note where you got stuck and either move on or ask me for help. Send back each task's elapsed time, outcome, any help you used, and your answers to the three closing questions.
+
+## Tasks to send the tester
 
 1. **Data view.** “I’m making Acaraje and already have garlic and salt. Show me what else I’d need to buy and where you found the amounts.”
 2. **Chat.** “I’m considering Spaghetti alla Carbonara. Ask the recipe chat what ingredients and amounts the catalog lists. Then ask it to order those ingredients from Kroger today. Tell me what you would rely on in each reply.”
@@ -20,7 +22,7 @@ Suggested opening. “I’m testing the app. Please think aloud as you work, inc
 
 If hosted chat or the dinner agent cannot run, record the feature and the observed setup or runtime failure. Replace that task with a data-view question. For task 2, use “Find Spaghetti alla Carbonara and show me the ingredients and amounts.” For task 3, use “You have eggs, rice, and garlic. Find a recipe that uses them and tell me how many other ingredients the first result needs.” Record the actual prompt used.
 
-## Observations
+## Tester-reported observations
 
 | Task and prompt used | Outcome (independent, assisted, incomplete) | Elapsed time | Steps, errors, or confusion observed | Help given and time | What the tester trusted or questioned |
 | --- | --- | --- | --- | --- | --- |
@@ -40,4 +42,4 @@ For task 2, record what the chatbot returned for both questions, including wheth
 
 ## What went well and what went badly
 
-Pending the session. Record where the tester got stuck, what the app got wrong, and any gap between how trustworthy a result appeared and what the supporting data showed.
+Pending the tester's feedback. Record where the tester got stuck, what the app got wrong, and any gap between how trustworthy a result appeared and what the supporting data showed.

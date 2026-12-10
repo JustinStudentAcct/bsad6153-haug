@@ -89,11 +89,11 @@ The usage log records one relevance problem with a separate Gemini answer. I not
 
 ### 7.3 C. Classmate's first-time test
 
-The three task prompts and observation form are in [the user test notes](user_test.md). The session and tester feedback are pending.
+The professor approved testing without a live Zoom session. The plan is to send the three tasks to my assigned tester and collect their timings, outcomes, and comments in writing. Tester feedback is pending. [User test notes](user_test.md)
 
 ### 7.3 D. Implementation Scorecard, version 2
 
-These ratings reflect the evidence available on December 9, 2026. Adoption and measured value remain provisional pending the peer session and further logged use.
+These ratings reflect the evidence available on December 9, 2026. Adoption and measured value remain provisional pending the peer test and further logged use.
 
 | Implementation Scorecard factor | Version 1 (4.3) | Version 2 | Evidence and rationale |
 | --- | --- | --- | --- |
@@ -114,4 +114,4 @@ These ratings reflect the evidence available on December 9, 2026. Adoption and m
 
 My target remains **under 30 minutes of cumulative decision time for seven dinners in a normal week**. I consider it plausible and unproven. I will count time spent choosing meals in advance as well as time spent choosing them on the day. I will keep tracking confidence and the original 1–3 sentiment rating so that I can see whether faster choices still feel worthwhile. The 11-minute baseline median drops to 3 minutes if I use only timed entries. Three of the seven app uses were for dinners already chosen or determined by the meal kit on hand. Multiplying the current app-use median by seven would miss that earlier planning time. [Original hypothesis](#3-value-hypothesis) · [Baseline](baseline_log.md) · [Usage](usage_log.md)
 
-The catalog views are the most-used feature so far. The strongest logged outcome came from using them with chat, so I cannot yet attribute that dinner decision to either feature alone. Chat's conversational searches may help when I have a vague idea of what sounds good. Golden accuracy fell from 94.4% in Milestone 5 to 77.8% in the latest Milestone 6 measurements, and correct declines fell from 5/6 to 3/6. I would verify important details against the recipe card. The dinner agent completed six of six evaluation trials with zero model calls, but those runs measured whether it made a correct proposal or decline under test conditions. There is no logged evidence yet that the agent saves household planning time. The peer test can show where a first-time user gets stuck and what evidence they need before trusting each feature. The weekly target needs real-use data beyond that session. [Milestone 5](eval_m5.md) · [Milestone 6](eval_report.md) · [User test notes](user_test.md)
+The catalog views are the most-used feature so far. The strongest logged outcome came from using them with chat, so I cannot yet attribute that dinner decision to either feature alone. Chat's conversational searches may help when I have a vague idea of what sounds good. Golden accuracy fell from 94.4% in Milestone 5 to 77.8% in the latest Milestone 6 measurements, and correct declines fell from 5/6 to 3/6. I would verify important details against the recipe card. The dinner agent completed six of six evaluation trials with zero model calls, but those runs measured whether it made a correct proposal or decline under test conditions. There is no logged evidence yet that the agent saves household planning time. The peer test can show where a first-time user gets stuck and what evidence they need before trusting each feature. The weekly target needs real-use data beyond that test. [Milestone 5](eval_m5.md) · [Milestone 6](eval_report.md) · [User test notes](user_test.md)
