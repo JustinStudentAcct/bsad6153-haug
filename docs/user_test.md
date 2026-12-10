@@ -1,10 +1,10 @@
 # 7.3 C. Meal Ideas first-time user test
 
-**Status.** Peer test pending. The professor approved testing without a live Zoom session. The plan is an asynchronous swap. I will use the tester's written notes and identify anything I verify separately.
+**Status.** I completed my reciprocal test of Tieman's app. The first-time test of Meal Ideas is still pending. The professor approved testing asynchronously. I will use the Meal Ideas tester's written notes and identify anything I verify separately.
 
 - **Partner who tested Meal Ideas:** Pending.
 - **Date and site or build tested:** Pending.
-- **Reciprocal test:** Pending. In a group of three, the person assigned to review my Milestone 4 pull request tests Meal Ideas, and I test the project whose pull request I reviewed.
+- **Reciprocal test:** Completed. I tested [Tieman's Dota 2 Analytics Assistant](https://dota2-analytics-tieman.onrender.com/).
 
 ## Test setup
 
@@ -43,3 +43,13 @@ For task 2, record what the chatbot returned for both questions, including wheth
 ## What went well and what went badly
 
 Pending the tester's feedback. Record where the tester got stuck, what the app got wrong, and any gap between how trustworthy a result appeared and what the supporting data showed.
+
+## Reciprocal test of Tieman's app
+
+| Task | Outcome | Elapsed time |
+| --- | --- | --- |
+| Hero Win Rates | I picked Largo based on the win-rate view. | 34 seconds |
+| Hero Popularity | I found that Sniper was the most popular hero. | 26 seconds |
+| Higher-Ranked Matches | I narrowed the results to higher-ranked matches and found that Sniper was still the most popular hero. | 21 seconds |
+
+The views let me compare a pick based on win rate with the most-played hero and check whether that popularity held up in higher-ranked matches.
