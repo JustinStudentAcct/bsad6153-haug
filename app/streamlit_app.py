@@ -29,6 +29,7 @@ load_dotenv()
 
 CACHE_SECONDS = 600
 PAGE_SIZE = 10
+PAGE_GROUP_SIZE = 10
 MARKDOWN_ESCAPES = str.maketrans({char: "\\" + char for char in punctuation})
 
 
@@ -109,7 +110,6 @@ def _pantry_matches(ingredient_keys):
 def _remember(widget_key, state_key):
     st.session_state[state_key] = st.session_state[widget_key]
     st.session_state.pop("result_page", None)
-    st.session_state.pop("result_page_bottom", None)
 
 
 def _reset_selection(widget_key, state_key, value):
@@ -213,37 +213,53 @@ def _close_recipe():
     st.session_state.pop("recipe_id", None)
 
 
-def _sync_page_picker(source_key, other_key):
-    st.session_state[other_key] = st.session_state[source_key]
+def _select_result_page(page):
+    st.session_state["result_page"] = page
 
 
-def _random_result_page(page_count, key, other_key):
+def _random_result_page(page_count, current_page):
     page = randrange(1, page_count)
-    if page >= st.session_state[key]:
+    if page >= current_page:
         page += 1
-    st.session_state[key] = page
-    _sync_page_picker(key, other_key)
+    _select_result_page(page)
 
 
-def _page_picker(page_count, key, other_key):
-    with st.container(key=f"page_controls_{key}"):
-        page_col, random_col = st.columns(2, gap="small", vertical_alignment="bottom")
-        page = page_col.number_input(
-            "Page",
-            min_value=1,
-            max_value=page_count,
-            key=key,
-            on_change=_sync_page_picker,
-            args=(key, other_key),
-        )
-        random_col.button(
-            "Random",
-            key=f"random_{key}",
-            width="stretch",
-            on_click=_random_result_page,
-            args=(page_count, key, other_key),
-        )
-    return page
+def _page_picker(page, page_count, position):
+    first_page = ((page - 1) // PAGE_GROUP_SIZE) * PAGE_GROUP_SIZE + 1
+    last_page = min(first_page + PAGE_GROUP_SIZE - 1, page_count)
+    with st.container(key=f"page_controls_{position}", gap="xsmall"):
+        with st.container(horizontal=True, gap="xsmall"):
+            for number in range(first_page, last_page + 1):
+                st.button(
+                    str(number),
+                    key=f"page_{position}_{number}",
+                    type="primary" if number == page else "secondary",
+                    help="Current page" if number == page else f"Go to page {number}",
+                    on_click=_select_result_page,
+                    args=(number,),
+                )
+        with st.container(horizontal=True, gap="xsmall"):
+            if page_count > PAGE_GROUP_SIZE:
+                st.button(
+                    "Previous pages",
+                    key=f"previous_pages_{position}",
+                    disabled=first_page == 1,
+                    on_click=_select_result_page,
+                    args=(first_page - PAGE_GROUP_SIZE,),
+                )
+                st.button(
+                    "Next pages",
+                    key=f"next_pages_{position}",
+                    disabled=last_page == page_count,
+                    on_click=_select_result_page,
+                    args=(last_page + 1,),
+                )
+            st.button(
+                "Random",
+                key=f"random_{position}",
+                on_click=_random_result_page,
+                args=(page_count, page),
+            )
 
 
 def _show_results(recipes, pantry_keys=()):
@@ -252,14 +268,11 @@ def _show_results(recipes, pantry_keys=()):
         return
 
     page_count = (len(recipes) + PAGE_SIZE - 1) // PAGE_SIZE
-    page = 1
-    if page_count > 1:
-        current_page = min(st.session_state.get("result_page", 1), page_count)
-        for key in ("result_page", "result_page_bottom"):
-            if st.session_state.get(key) != current_page:
-                st.session_state[key] = current_page
-        page = _page_picker(page_count, "result_page", "result_page_bottom")
+    page = min(st.session_state.get("result_page", 1), page_count)
+    st.session_state["result_page"] = page
     st.caption(f"{len(recipes)} recipes · Page {page} of {page_count}")
+    if page_count > 1:
+        _page_picker(page, page_count, "top")
     start = (page - 1) * PAGE_SIZE
     for meal_id, name, category, image_url, other_ingredients in recipes[start:start + PAGE_SIZE]:
         with st.container(border=True, gap="xsmall", key=f"recipe_preview_{meal_id}"):
@@ -279,7 +292,7 @@ def _show_results(recipes, pantry_keys=()):
                 args=(meal_id, pantry_keys),
             )
     if page_count > 1:
-        _page_picker(page_count, "result_page_bottom", "result_page")
+        _page_picker(page, page_count, "bottom")
 
 
 def _recipe_detail(meal_id):
@@ -401,12 +414,16 @@ def main():
         .st-key-freshness_status [data-testid="stAlert"] p {
             font-weight: 600;
         }
-        :is(.st-key-browse_filters, [class*="st-key-page_controls_"]) [data-testid="stHorizontalBlock"] {
+        .st-key-browse_filters [data-testid="stHorizontalBlock"] {
             flex-wrap: nowrap;
         }
-        :is(.st-key-browse_filters, [class*="st-key-page_controls_"]) [data-testid="stColumn"] {
+        .st-key-browse_filters [data-testid="stColumn"] {
             flex: 1 1 0;
             min-width: 0;
+        }
+        [class*="st-key-page_controls_"] button {
+            min-width: 2.75rem;
+            min-height: 2.75rem;
         }
         [class*="st-key-recipe_preview_"] { position: relative; }
         [class*="st-key-recipe_preview_"] [data-testid="stHorizontalBlock"]:has([data-testid="stImage"]) {
