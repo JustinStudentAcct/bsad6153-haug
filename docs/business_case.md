@@ -4,13 +4,13 @@ Busy households spend time choosing dinner and working out what they still need 
 
 ## Problem and workflow
 
-Busy households need to agree on dinner, check what they have, and work out what to buy. Meal Ideas lets someone search the catalog, match pantry ingredients, and check off items on a recipe's shopping list. People still decide what suits the household and handle any purchases. [Implementation Brief](implementation_brief.md) · [App verification](app_verification.md)
+We wanted a simpler means of determining what to have for dinner, check what we have, and work out what to buy. Meal Ideas lets people search the recipe catalog, match pantry ingredients, and check off items on a recipe's shopping list. People still decide what suits the household and handle any purchases. [Implementation Brief](implementation_brief.md); [App verification](app_verification.md)
 
 ## Should this use AI?
 
 - **No new technology.** Keep the family shortlist and pantry check as the comparison. Two app visits were for meals planned in advance, and one was for a meal kit the household already had. [Usage log](usage_log.md)
-- **Data and SQL.** The data views were used on all seven visits and were the only feature used on six. The verified catalog contained 790 recipes, and I still wanted more variety during one logged search. Recipe count alone does not tell us how many options will suit a household. [Usage log](usage_log.md) · [App verification](app_verification.md)
-- **Chatbot and agent.** One visit used chat and the views together and ended in a dinner choice. Their individual contributions are unknown. The deterministic agent passed its tests, including expected declines, with zero model calls and no logged household use. [Usage log](usage_log.md) · [Evaluation](eval_report.md)
+- **Data and SQL.** The data views were used on all seven visits and were the only feature used on six. The verified catalog contained 790 recipes, and I still wanted more variety during one logged search. Recipe count alone does not tell us how many options will suit a household. [Usage log](usage_log.md); [App verification](app_verification.md)
+- **Chatbot and agent.** One visit used chat and the views together and ended in a dinner choice. Their individual contributions are unknown. The deterministic agent passed its tests, including expected declines, with zero model calls and no logged household use. [Usage log](usage_log.md); [Evaluation](eval_report.md)
 
 ## Measured results
 
@@ -25,17 +25,17 @@ Busy households need to agree on dinner, check what they have, and work out what
 
 Milestone 6 uses the latest answer for each question after targeted reruns. Its first full pass scored 52.8% with 1/6 correct declines. [Evaluation report](eval_report.md)
 
-The raw baseline averages **70.9 minutes across four complete Monday–Sunday weeks**, including reconstructed entries. I have no comparable app week that includes advance planning time, so the **under-30-minute target** remains unproven. First-time Meal Ideas feedback is pending. [Baseline log](baseline_log.md) · [Usage log](usage_log.md) · [User test notes](user_test.md)
+The raw baseline averages **70.9 minutes across four complete Monday–Sunday weeks**, including reconstructed entries. I have no comparable app week that includes advance planning time, so the **under-30-minute target** remains unproven. First-time Meal Ideas feedback is pending. [Baseline log](baseline_log.md); [Usage log](usage_log.md); [User test notes](user_test.md)
 
 ## Measured cost
 
-Recorded inference averaged **$0 per chat question** on Groq Free in both milestones and **$0 per agent run** in Milestone 6. One question and zero agent runs over 16 logged days project to **about 1.9 questions per user or 188 for 100 similar users per 30 days**. Inference would be $0 within the free quota at either volume. Groq can throttle bursts because the provider shares rate limits across the account's organization. At the Milestone 5 paid comparison of $0.00270 per question, inference would cost about $0.005 and $0.51 per month, respectively. [Usage log](usage_log.md) · [Milestone 5 cost model](eval_m5.md#monthly-cost-estimate) · [Evaluation report](eval_report.md) · [Groq limits](https://console.groq.com/docs/rate-limits)
+Recorded inference averaged **$0 per chat question** on Groq Free in both milestones and **$0 per agent run** in Milestone 6. One question and zero agent runs over 16 logged days project to **about 1.9 questions per user or 188 for 100 similar users per 30 days**. Inference would be $0 within the free quota at either volume. Groq can throttle bursts because the provider shares rate limits across the account's organization. At the Milestone 5 paid comparison of $0.00270 per question, inference would cost about $0.005 and $0.51 per month, respectively. [Usage log](usage_log.md); [Milestone 5 cost model](eval_m5.md#monthly-cost-estimate); [Evaluation report](eval_report.md); [Groq limits](https://console.groq.com/docs/rate-limits)
 
-The documented setup implies **$0 per month in fixed service fees** on Render and Supabase free tiers with TheMealDB's educational API access. Account statements and labor hours are unavailable in the project record. The brief's $40–$50 estimate covered development subscriptions. Its later 30-questions-per-month estimate assumed daily chat use. Confirm actual charges and whether the proposed release qualifies for current recipe access before expanding. Track maintenance and support hours during the pilot. [Cost estimate](implementation_brief.md#4-early-cost-estimate) · [Render configuration](../render.yaml) · [TheMealDB terms](https://www.themealdb.com/terms_of_use.php)
+The documented setup implies **$0 per month in fixed service fees** on Render and Supabase free tiers with TheMealDB's educational API access. Account statements and labor hours are unavailable in the project record. The brief's $40–$50 estimate covered development subscriptions. Its later 30-questions-per-month estimate assumed daily chat use. Confirm actual charges and whether the proposed release qualifies for current recipe access before expanding. Track maintenance and support hours during the pilot. [Cost estimate](implementation_brief.md#4-early-cost-estimate); [Render configuration](../render.yaml); [TheMealDB terms](https://www.themealdb.com/terms_of_use.php)
 
 ## Risks and monitoring
 
-Visitors browse a read-only catalog. Sign-in gates chat and proposal review. The agent can create a pending draft, and a person can accept or reject it. Role tests denied self-approval and catalog deletion. Red-team tests blocked malformed requests and invalid recipe evidence. Chat declined one allergy question and initially gave a false reason for declining an export. In the latest golden-question results, three of six responses fell short of the full decline criteria. At scale, unsafe assurances could harm diners and wrong quantities could waste shoppers' time and money. Chat sends question text to Groq, and the shared password limits reviewer accountability. [Permissions](implementation_brief.md#73-a-permissions-matrix) · [Red-team tests](red_team.md) · [Evaluation](eval_report.md)
+Visitors browse a read-only catalog. Sign-in gates chat and proposal review. The agent can create a pending draft, and a person can accept or reject it. Role tests denied self-approval and catalog deletion. Red-team tests blocked malformed requests and invalid recipe evidence. Chat declined one allergy question and initially gave a false reason for declining an export. In the latest golden-question results, three of six responses fell short of the full decline criteria. At scale, unsafe assurances could harm diners and wrong quantities could waste shoppers' time and money. Chat sends question text to Groq, and the shared password limits reviewer accountability. [Permissions](implementation_brief.md#73-a-permissions-matrix); [Red-team tests](red_team.md); [Evaluation](eval_report.md)
 
 | Monitor | Alert threshold | Recipient |
 | --- | --- | --- |
@@ -46,11 +46,11 @@ Visitors browse a read-only catalog. Sign-in gates chat and proposal review. The
 
 ## Adoption plan
 
-Invite household meal planners who regularly start with food on hand. Begin with Browse and Pantry. Show amounts, source recipes, and freshness so people can verify a choice. Use first-time task completion and reported blockers to prioritize usability changes. Peer observations are pending. Recipe variety is a concern from my own usage log. [Usage log](usage_log.md) · [First-time test](user_test.md)
+Invite household meal planners who regularly start with food on hand. Begin with Browse and Pantry. Show amounts, source recipes, and freshness so people can verify a choice. Use first-time task completion and reported blockers to prioritize usability changes. Peer observations are pending. Recipe variety is a concern from my own usage log. [Usage log](usage_log.md); [First-time test](user_test.md)
 
 ## Measured verdict
 
-Across **29 baseline dinners**, median decision time was **11 minutes**, or **3 minutes** among the 14 timed entries. Across **7 app uses in 16 logged dinners**, the median was **1 minute**, or **1.5 minutes** after excluding the two preplanned meals and one meal-kit dinner. Confidence stayed at **5/5**. The observed times were lower, but the samples cannot establish time saved. On December 2, I used the views and chat to choose Lasagna Sandwiches. After the course, I plan to keep using the catalog for ideas and checklists. [Baseline log](baseline_log.md) · [Usage log](usage_log.md)
+Across **29 baseline dinners**, median decision time was **11 minutes**, or **3 minutes** among the 14 timed entries. Across **7 app uses in 16 logged dinners**, the median was **1 minute**, or **1.5 minutes** after excluding the two preplanned meals and one meal-kit dinner. Confidence stayed at **5/5**. The observed times were lower, but the samples cannot establish time saved. On December 2, I used the views and chat to choose Lasagna Sandwiches. After the course, I plan to keep using the catalog for ideas and checklists. [Baseline log](baseline_log.md); [Usage log](usage_log.md)
 
 ## Final scorecard
 
